@@ -1,0 +1,9 @@
+# total approximated async-profiler memory usage
+sum({__name__=~"mem_.*"}) by (service)
+# stackwalk time average
+stackwalk_ns_total / (samples_total - samples_skipped_total)
+# how much time does a scrape take?
+scrape_duration_seconds
+# not zero!
+samples_skipped_total
+
