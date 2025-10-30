@@ -1,0 +1,21 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+- job_name: 'renaissance_services'
+  static_configs:
+  - targets: ['renaissance1:8000']
+    labels:
+      service: 'renaissance1'
+  - targets: ['renaissance2:8000']
+    labels:
+      service: 'renaissance2'
+  - targets: ['renaissance3:8000']
+    labels:
+      service: 'renaissance3'
+  - targets: ['renaissance4:8000']
+    labels:
+      service: 'renaissance4'
+  - targets: ['renaissance5:8000']
+    labels:
+      service: 'renaissance5'

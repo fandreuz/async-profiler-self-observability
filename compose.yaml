@@ -1,0 +1,20 @@
+services:
+  renaissance1:
+    image: renaissance-asprof
+  renaissance2:
+    image: renaissance-asprof
+  renaissance3:
+    image: renaissance-asprof
+  renaissance4:
+    image: renaissance-asprof
+  renaissance5:
+    image: renaissance-asprof
+  prometheus:
+    image: prom/prometheus
+    ports:
+    - "9090:9090"
+    volumes:
+    - ./prometheus-config.yaml:/etc/prometheus/prometheus-config.yaml
+    command:
+    - --config.file=/etc/prometheus/prometheus-config.yaml
+    - --web.listen-address=:9090
