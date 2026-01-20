@@ -4,18 +4,52 @@ global:
 scrape_configs:
 - job_name: 'renaissance_services'
   static_configs:
-  - targets: ['renaissance1:8000']
-    labels:
-      service: 'renaissance1'
-  - targets: ['renaissance2:8000']
-    labels:
-      service: 'renaissance2'
-  - targets: ['renaissance3:8000']
-    labels:
-      service: 'renaissance3'
-  - targets: ['renaissance4:8000']
-    labels:
-      service: 'renaissance4'
-  - targets: ['renaissance5:8000']
-    labels:
-      service: 'renaissance5'
+      - targets: ['save-ptr-page-rank:8000']
+        labels:
+          service: 'save-ptr'
+          bench: page-rank
+      - targets: ['master-page-rank:8000']
+        labels:
+          service: 'master'
+          bench: page-rank
+      - targets: ['save-ptr-chi-square:8000']
+        labels:
+          service: 'save-ptr'
+          bench: chi-square
+      - targets: ['master-chi-square:8000']
+        labels:
+          service: 'master'
+          bench: chi-square
+      - targets: ['save-ptr-akka-uct:8000']
+        labels:
+          service: 'save-ptr'
+          bench: akka-uct
+      - targets: ['master-akka-uct:8000']
+        labels:
+          service: 'master'
+          bench: akka-uct
+      - targets: ['save-ptr-future-genetic:8000']
+        labels:
+          service: 'save-ptr'
+          bench: future-genetic
+      - targets: ['master-future-genetic:8000']
+        labels:
+          service: 'master'
+          bench: future-genetic
+      - targets: ['save-ptr-mnemonics:8000']
+        labels:
+          service: 'save-ptr'
+          bench: mnemonics
+      - targets: ['master-mnemonics:8000']
+        labels:
+          service: 'master'
+          bench: mnemonics
+      - targets: ['save-ptr-scala-kmeans:8000']
+        labels:
+          service: 'save-ptr'
+          bench: scala-kmeans
+      - targets: ['master-scala-kmeans:8000']
+        labels:
+          service: 'master'
+          bench: scala-kmeans
+

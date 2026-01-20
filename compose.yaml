@@ -1,14 +1,76 @@
 services:
-  renaissance1:
+  save-ptr-page-rank:
     image: renaissance-asprof
-  renaissance2:
+    volumes:
+      - ${HOME}/async-profiler/build:/etc/async-profiler/build
+    environment:
+      bench: page-rank
+  master-page-rank:
     image: renaissance-asprof
-  renaissance3:
+    volumes:
+      - ${HOME}/async-profiler/master/build:/etc/async-profiler/build
+    environment:
+      bench: page-rank
+  save-ptr-chi-square:
     image: renaissance-asprof
-  renaissance4:
+    volumes:
+      - ${HOME}/async-profiler/build:/etc/async-profiler/build
+    environment:
+      bench: chi-square
+  master-chi-square:
     image: renaissance-asprof
-  renaissance5:
+    volumes:
+      - ${HOME}/async-profiler/master/build:/etc/async-profiler/build
+    environment:
+      bench: chi-square
+  save-ptr-akka-uct:
     image: renaissance-asprof
+    volumes:
+      - ${HOME}/async-profiler/build:/etc/async-profiler/build
+    environment:
+      bench: akka-uct
+  master-akka-uct:
+    image: renaissance-asprof
+    volumes:
+      - ${HOME}/async-profiler/master/build:/etc/async-profiler/build
+    environment:
+      bench: akka-uct
+  save-ptr-future-genetic:
+    image: renaissance-asprof
+    volumes:
+      - ${HOME}/async-profiler/build:/etc/async-profiler/build
+    environment:
+      bench: future-genetic
+  master-future-genetic:
+    image: renaissance-asprof
+    volumes:
+      - ${HOME}/async-profiler/master/build:/etc/async-profiler/build
+    environment:
+      bench: future-genetic
+  save-ptr-mnemonics:
+    image: renaissance-asprof
+    volumes:
+      - ${HOME}/async-profiler/build:/etc/async-profiler/build
+    environment:
+      bench: mnemonics
+  master-mnemonics:
+    image: renaissance-asprof
+    volumes:
+      - ${HOME}/async-profiler/master/build:/etc/async-profiler/build
+    environment:
+      bench: mnemonics
+  save-ptr-scala-kmeans:
+    image: renaissance-asprof
+    volumes:
+      - ${HOME}/async-profiler/build:/etc/async-profiler/build
+    environment:
+      bench: scala-kmeans
+  master-scala-kmeans:
+    image: renaissance-asprof
+    volumes:
+      - ${HOME}/async-profiler/master/build:/etc/async-profiler/build
+    environment:
+      bench: scala-kmeans
   prometheus:
     image: prom/prometheus
     ports:
